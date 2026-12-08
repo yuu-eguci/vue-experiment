@@ -1,5 +1,6 @@
 <template>
-  <div id="app">
+  <div>
+    <!-- Vue 3 ではマウント先の #app の中に描画されるため、#app が重複しないようにこのルート要素には id を付けていません。 -->
     <div id="header">
       <!-- Links. -->
       <ul>
@@ -21,11 +22,12 @@
   </div>
 </template>
 
-<script>
+<script lang="ts">
+import { defineComponent } from 'vue'
 // ここでインポートして、
 import Footer from './components/Footer.vue'
 
-export default {
+export default defineComponent({
   name: 'App',
   components: {
     Footer  // ここで template 内で使う許可を得て、ほんで template 内で使うという流れっぽい。
@@ -35,7 +37,7 @@ export default {
       this.$i18n.locale = (this.$i18n.locale === 'ja') ? 'en' : 'ja'
     }
   }
-}
+})
 </script>
 
 <style>
